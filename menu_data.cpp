@@ -1,12 +1,14 @@
 #include "menu_data.h"
 
 String menuMeasureOptions[]{
+  "Napetost",
   "Upornost",
-  "Dolzina"
+  "Dolzina",
 };
 int menuMeasureValues[]{
-  0,  //upornost
-  1,  //Dolzina Zice
+  0,  //Napetost
+  1,  //Upornost
+  2,   //Dolzina
 };
 int menuMeasureOptionsSetValue = 0;
 
@@ -126,7 +128,7 @@ Menu menus[]{ //ARRAY MENIJEV, tukaj je vsak array en svoj meni, potem pa ma še
                 menuMeasureOptions,
                 menuMeasureValues,
                 &menuMeasureOptionsSetValue,
-                2 },
+                3 },
               { "Wire metric",
                 menuWireMetricOptions,
                 menuWireMetricValues,

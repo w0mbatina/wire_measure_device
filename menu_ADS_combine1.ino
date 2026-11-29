@@ -15,6 +15,8 @@ uint8_t rotary_switch = 25;
 
 uint8_t buttonOK = 26;  //definiran pin za OK button
 
+uint8_t switch_pin = 27;
+
 LiquidCrystal_I2C lcd(0x27, 16, 2);                               //definiran LCD display
 RotaryEncoder encoder(clk, dt, RotaryEncoder::LatchMode::FOUR3);  //definiran rotary encoder za kontrolo
 
@@ -55,6 +57,10 @@ void setup() {
   //pinMode(dt, INPUT_PULLUP);
   pinMode(buttonOK, INPUT_PULLUP);
 
+  digitalWrite(switch_pin, LOW);
+  pinMode(switch_pin, OUTPUT);
+  
+
   Serial.begin(115200);
   Wire.begin(21, 22);
 
@@ -90,21 +96,54 @@ void loop() {
     if (buttonPress(buttonOK)) {
 
       if (menuMeasureOptionsSetValue == 0) {
+
+        digitalWrite(switch_pin, HIGH);
+        delay(20);
         ADS_doubleResult voltages = ads_doubleRead(menuFsrWireSetValue, menuFsrSenseSetValue, menuModeSetValue, menuDataRateSetValue);  //ta struct je definiran v ads.h
+        digitalWrite(switch_pin, LOW);
 
         float voltage_1 = voltages.A0_A1;  //takole se kliče vrednosti iz structa
         float voltage_2 = voltages.A2_A3;
 
         lcd.clear();
         lcd.setCursor(0, 0);
-        lcd.print("A0_A1: ");
+        lcd.print("Wire: ");
         lcd.print(voltage_1, 6);
         lcd.setCursor(0, 1);
-        lcd.print("A2_A3: ");
+        lcd.print("Sense: ");
         lcd.print(voltage_2, 6);
       }
-      else {
+
+      if (menuMeasureOptionsSetValue == 1) {
+
+        digitalWrite(switch_pin, HIGH);
+        delay(20);
+        ADS_doubleResult voltages = ads_doubleRead(menuFsrWireSetValue, menuFsrSenseSetValue, menuModeSetValue, menuDataRateSetValue);  //ta struct je definiran v ads.h
+        digitalWrite(switch_pin, LOW);
+
+        float voltage_wire = voltages.A0_A1;  //takole se kliče vrednosti iz structa
+        float voltage_sense = voltages.A2_A3;
+
+        float current = sense_current(voltage_sense);
+
+        float wire_resistance_calc = wire_resistance(current, voltage_wire);
+
+        lcd.clear();
+        lcd.setCursor(0, 0);
+        lcd.print("Upornost: ");
+        lcd.setCursor(0, 1);
+        lcd.print(wire_resistance_calc, 2);
+        lcd.print(" Ohm");
+
+      }
+
+
+      if (menuMeasureOptionsSetValue == 2) {
+        digitalWrite(switch_pin, HIGH);
+        delay(20);
         int dolzina = wire_averageLength(menuWireMetricSetValue);
+        digitalWrite(switch_pin, LOW);
+
 
         //float current_zatest = sense_current(sense_voltage) * 1000;
 
