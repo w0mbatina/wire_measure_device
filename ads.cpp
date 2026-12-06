@@ -3,6 +3,7 @@
 
 float fsr_res;
 
+
 bool ads_config(
   uint8_t selected_multiplex,  //deklarirane spremenljivke, ki jih rabim za uporabo te funkcije, to so zgornje konstante za config
   uint8_t selected_fsr,
@@ -157,4 +158,8 @@ ADS_doubleResult ads_doubleRead(
   float A2_A3 = ads_readResult();
 
   return {A0_A1, A2_A3};
+}
+
+void ADS_autoRange() {
+  ADS_doubleResult first_measure;
 }

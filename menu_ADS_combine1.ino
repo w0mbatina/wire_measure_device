@@ -8,6 +8,7 @@
 #include "rotary_encoder.h"
 #include "wire_math.h"
 #include "temp_sensor.h"
+#include "measuring.h"
 
 uint8_t dt = 32;  //definirani pini za encoder
 uint8_t clk = 33;
@@ -99,10 +100,9 @@ void loop() {
 
       if (menuMeasureOptionsSetValue == 0) {
 
-        digitalWrite(switch_pin, HIGH);
-        delay(settling_time);
+        mosfet_on();
         ADS_doubleResult voltages = ads_doubleRead(menuFsrWireSetValue, menuFsrSenseSetValue, menuModeSetValue, menuDataRateSetValue);  //ta struct je definiran v ads.h
-        digitalWrite(switch_pin, LOW);
+        mosfet_off();
 
         float voltage_1 = voltages.A0_A1;  //takole se kliče vrednosti iz structa
         float voltage_2 = voltages.A2_A3;
@@ -118,10 +118,9 @@ void loop() {
 
       if (menuMeasureOptionsSetValue == 1) {
 
-        digitalWrite(switch_pin, HIGH);
-        delay(settling_time);
+        mosfet_on();
         ADS_doubleResult voltages = ads_doubleRead(menuFsrWireSetValue, menuFsrSenseSetValue, menuModeSetValue, menuDataRateSetValue);  //ta struct je definiran v ads.h
-        digitalWrite(switch_pin, LOW);
+        mosfet_off();
 
         float voltage_wire = voltages.A0_A1;  //takole se kliče vrednosti iz structa
         float voltage_sense = voltages.A2_A3;
@@ -141,10 +140,9 @@ void loop() {
 
 
       if (menuMeasureOptionsSetValue == 2) {
-        digitalWrite(switch_pin, HIGH);
-        delay(settling_time);
+        mosfet_on();
         int dolzina = wire_averageLength(menuWireMetricSetValue);
-        digitalWrite(switch_pin, LOW);
+        mosfet_off();
 
 
         //float current_zatest = sense_current(sense_voltage) * 1000;
