@@ -17,6 +17,8 @@ uint8_t buttonOK = 26;  //definiran pin za OK button
 
 uint8_t switch_pin = 27;
 
+int settling_time = 1000; //čas, ki se uporablja za delay med prižigom mosfeta in dejanskim merjenjem, zato da se induktanca zvitka pomiri če je le mogoče. 
+
 LiquidCrystal_I2C lcd(0x27, 16, 2);                               //definiran LCD display
 RotaryEncoder encoder(clk, dt, RotaryEncoder::LatchMode::FOUR3);  //definiran rotary encoder za kontrolo
 
@@ -98,7 +100,7 @@ void loop() {
       if (menuMeasureOptionsSetValue == 0) {
 
         digitalWrite(switch_pin, HIGH);
-        delay(20);
+        delay(settling_time);
         ADS_doubleResult voltages = ads_doubleRead(menuFsrWireSetValue, menuFsrSenseSetValue, menuModeSetValue, menuDataRateSetValue);  //ta struct je definiran v ads.h
         digitalWrite(switch_pin, LOW);
 
@@ -117,7 +119,7 @@ void loop() {
       if (menuMeasureOptionsSetValue == 1) {
 
         digitalWrite(switch_pin, HIGH);
-        delay(20);
+        delay(settling_time);
         ADS_doubleResult voltages = ads_doubleRead(menuFsrWireSetValue, menuFsrSenseSetValue, menuModeSetValue, menuDataRateSetValue);  //ta struct je definiran v ads.h
         digitalWrite(switch_pin, LOW);
 
@@ -140,7 +142,7 @@ void loop() {
 
       if (menuMeasureOptionsSetValue == 2) {
         digitalWrite(switch_pin, HIGH);
-        delay(20);
+        delay(settling_time);
         int dolzina = wire_averageLength(menuWireMetricSetValue);
         digitalWrite(switch_pin, LOW);
 

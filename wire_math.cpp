@@ -46,12 +46,21 @@ float wire_resistance(float current, float voltage_drop) {
     return NAN;
   }
 
-  float tempComp_resistance = resistance / (1.0f + alpha * (temp_read() - 20.0f));
+  return resistance;
+}
+
+float temp_resistance_compensation(float resistance) {
+
+  float temperature = temp_read();
+  float tempComp_resistance = resistance / (1.0f + alpha * (temperature - 20.0f));
 
   if (!isfinite(tempComp_resistance) || tempComp_resistance < 0.0f) {
     Serial.println("Napaka pri temperaturni kompenzaciji");
     return NAN;
   }
+
+  Serial.print("Temperature: ");  //debug section
+  Serial.println(temperature, 4); //debug section
 
   return tempComp_resistance;
 }
@@ -73,13 +82,32 @@ int wire_calculator(int wire_size, float wire_voltage, float sense_voltage) {
 
   float wire_cross = wire_crossection(wire_size);
   float current = sense_current(sense_voltage);
-  float wire_resistance_calc = wire_resistance(current, wire_voltage);
-  float length = wire_length(copper_resistivity, wire_resistance_calc, wire_cross);
+  float resistance = wire_resistance(current, wire_voltage);
+  float wire_resistance_compensated = temp_resistance_compensation(resistance);
+  int length = wire_length(copper_resistivity, wire_resistance_compensated, wire_cross);
 
   if (length < 0 || length >= INT_MAX) {
     Serial.println("Problem pri končni kalkulaciji v wire_calculator");
     return -1;
   }
+
+  Serial.print("Wire voltage: ");  //cela ta sekcija je za debuganje zakaj mi meri narobe
+  Serial.println(wire_voltage, 6);
+
+  Serial.print("Sense voltage: ");
+  Serial.println(sense_voltage, 6);
+
+  Serial.print("Current: ");
+  Serial.println(current, 8);
+
+  Serial.print("Raw resistance: ");
+  Serial.println(resistance, 4);
+
+  Serial.print("Compensated resistance: ");
+  Serial.println(wire_resistance_compensated, 4);
+
+  Serial.print("Length: ");
+  Serial.println(length);  //konec sekcije za debuganje
 
   return length;
 }
