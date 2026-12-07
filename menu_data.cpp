@@ -15,6 +15,7 @@ int menuMeasureOptionsSetValue = 0;
 String menuWireMetricOptions[] {
     "0,25",
     "0,35",
+    "0,46784744",
     "0,50",
     "0,75",
     "1,00"
@@ -22,6 +23,7 @@ String menuWireMetricOptions[] {
 int menuWireMetricValues[]{
   25,   //"0,25",
   35,   //"0,35",
+  47,
   50,   //"0,50",
   75,   //"0,75",
   100,  //"1,00
@@ -133,7 +135,7 @@ Menu menus[]{ //ARRAY MENIJEV, tukaj je vsak array en svoj meni, potem pa ma še
                 menuWireMetricOptions,
                 menuWireMetricValues,
                 &menuWireMetricSetValue, 
-                5 },                
+                6 },                
               { "Multiplex",
                 menuMultiplexOptions,
                 menuMultiplexValues,
