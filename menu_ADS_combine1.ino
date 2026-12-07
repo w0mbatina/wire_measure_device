@@ -18,7 +18,7 @@ uint8_t buttonOK = 26;  //definiran pin za OK button
 
 uint8_t switch_pin = 27;
 
-int settling_time = 1000; //čas, ki se uporablja za delay med prižigom mosfeta in dejanskim merjenjem, zato da se induktanca zvitka pomiri če je le mogoče. 
+int settling_time = 200; //čas, ki se uporablja za delay med prižigom mosfeta in dejanskim merjenjem, zato da se induktanca zvitka pomiri če je le mogoče. 
 
 LiquidCrystal_I2C lcd(0x27, 16, 2);                               //definiran LCD display
 RotaryEncoder encoder(clk, dt, RotaryEncoder::LatchMode::FOUR3);  //definiran rotary encoder za kontrolo
